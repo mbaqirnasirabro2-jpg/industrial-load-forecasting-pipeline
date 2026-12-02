@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from src.plots import save_forecast_plots
 from pathlib import Path
 import sys
 import yaml
@@ -68,6 +68,16 @@ def main() -> None:
     print(f"Baseline (lag_24) Metrics: {baseline_metrics}")
     print(f"Model Metrics:             {model_metrics}")
     print(f"Test MAE Reduction:        {mae_improvement_pct}%")
+    
+    plot_paths = save_forecast_plots(
+        timestamps=test_df["timestamp"],
+        y_true=y_test,
+        y_pred=test_preds,
+        baseline_mae=baseline_metrics["mae"],
+        model_mae=model_metrics["mae"],
+        output_dir=ROOT_DIR / "outputs",
+    )
+    print("Saved plots:", [str(p.relative_to(ROOT_DIR)) for p in plot_paths])
 
 
 if __name__ == "__main__":
